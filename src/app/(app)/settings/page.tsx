@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 import { ChangePasswordCard } from "@/components/auth/change-password-card";
 import { Spinner } from "@/components/ui/spinner";
@@ -10,11 +9,7 @@ import { passwordReset } from "@/lib/password-reset";
 
 export default function SettingsPage() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
-
-  useEffect(() => {
-    if (!isPending && !session) router.replace("/login");
-  }, [isPending, session, router]);
+  const { data: session } = authClient.useSession();
 
   return (
     <main className="flex min-h-svh flex-col items-center justify-center gap-4 bg-muted p-6">

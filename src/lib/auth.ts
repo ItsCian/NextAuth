@@ -2,6 +2,7 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { passkey } from "@better-auth/passkey";
 import { stripe } from "@better-auth/stripe";
 import { betterAuth } from "better-auth";
+import { nextCookies } from "better-auth/next-js";
 import {
   admin,
   emailOTP,
@@ -63,11 +64,14 @@ export const auth = betterAuth({
     admin(),
     organization(),
     lastLoginMethod(),
-    multiSession(),
+    multiSession({
+      maximumSessions: 5,
+    }),
     stripe({
       stripeClient,
       stripeWebhookSecret: stripeWebhookSecret,
       createCustomerOnSignUp: true,
     }),
+    nextCookies(), // keep this LAST
   ],
 });
