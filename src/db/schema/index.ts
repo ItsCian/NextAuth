@@ -1,0 +1,10 @@
+export { authRelations } from "./relations";
+export * from "./tables/account";
+export * from "./tables/invitation";
+export * from "./tables/member";
+export * from "./tables/organization";
+export * from "./tables/passkey";
+export * from "./tables/session";
+export * from "./tables/two-factor";
+export * from "./tables/user";
+export * from "./tables/verification";
