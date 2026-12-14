@@ -1,18 +1,10 @@
-import "dotenv/config";
-
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-
+import { env } from "@/lib/env";
 import { authRelations } from "./schema";
 
-const connectionString = process.env.DATABASE_URL;
-
-if (!connectionString) {
-  throw new Error("DATABASE_URL is missing");
-}
-
 const pool = new Pool({
-  connectionString,
+  connectionString: env.databaseUrl,
 });
 
 export const db = drizzle({

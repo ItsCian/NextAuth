@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,10 +6,10 @@ import { AccountSwitcher } from "@/features/auth/components/account/account-swit
 import { AddAccountButton } from "@/features/auth/components/account/add-account-button";
 import { LogoutButton } from "@/features/auth/components/account/logout-button";
 import { SettingsButton } from "@/features/auth/components/account/settings-button";
-import { auth } from "@/lib/auth/server";
+import { getSession } from "@/lib/auth/session";
 
 async function UserInfo() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) redirect("/login");
 
   return (

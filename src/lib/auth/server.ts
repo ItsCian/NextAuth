@@ -14,21 +14,20 @@ import {
 import Stripe from "stripe";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { env } from "@/lib/env";
 
-const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
-const stripeWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-
-if (!stripeSecretKey) {
-  throw new Error("STRIPE_SECRET_KEY is missing");
-}
-
-if (!stripeWebhookSecret) {
-  throw new Error("STRIPE_WEBHOOK_SECRET is missing");
-}
-
-const stripeClient = new Stripe(stripeSecretKey, {
-  apiVersion: "2026-11-18.endive",
-});
+// Stripe is optional: the plugin is only added when both keys are set.
+const stripePlugins = env.stripe
+  ? [
+      stripe({
+        stripeClient: new Stripe(env.stripe[0], {
+          apiVersion: "2026-11-18.endive",
+        }),
+        stripeWebhookSecret: env.stripe[1],
+        createCustomerOnSignUp: true,
+      }),
+    ]
+  : [];
 
 export const auth = betterAuth({
   appName: "NextAuth",
@@ -44,12 +43,14 @@ export const auth = betterAuth({
   emailVerification: {
     autoSignInAfterVerification: true,
   },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-    },
-  },
+  socialProviders: env.google
+    ? {
+        google: {
+          clientId: env.google[0],
+          clientSecret: env.google[1],
+        },
+      }
+    : {},
   plugins: [
     emailOTP({
       overrideDefaultEmailVerification: true,
@@ -67,11 +68,7 @@ export const auth = betterAuth({
     multiSession({
       maximumSessions: 5,
     }),
-    stripe({
-      stripeClient,
-      stripeWebhookSecret: stripeWebhookSecret,
-      createCustomerOnSignUp: true,
-    }),
+    ...stripePlugins,
     nextCookies(), // keep this LAST
   ],
 });

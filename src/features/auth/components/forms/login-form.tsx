@@ -92,7 +92,7 @@ export function LoginForm({
         <FieldGroup className="gap-4">
           <FormHeader
             title="Welcome back"
-            description="Log in to your Acme Inc account"
+            description="Log in to your account"
           />
 
           <FormAlert
