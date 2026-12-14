@@ -7,16 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-
-import { AuthCard } from "@/components/auth/auth-card";
-import { FormAlert, FormHeader } from "@/components/auth/form-parts";
-import { OtpVerificationForm } from "@/components/auth/otp-verification-form";
-import { PasswordInput } from "@/components/auth/password-input";
-import { PasswordStrength } from "@/components/auth/password-strength";
-import {
-  SocialButtons,
-  type SocialProvider,
-} from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -27,6 +17,18 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { OtpVerificationForm } from "@/features/auth/components/forms/otp-verification-form";
+import { AuthCard } from "@/features/auth/components/parts/auth-card";
+import {
+  FormAlert,
+  FormHeader,
+} from "@/features/auth/components/parts/form-parts";
+import { PasswordInput } from "@/features/auth/components/parts/password-input";
+import { PasswordStrength } from "@/features/auth/components/parts/password-strength";
+import {
+  SocialButtons,
+  type SocialProvider,
+} from "@/features/auth/components/parts/social-buttons";
 import { cn } from "@/lib/utils";
 
 interface SignupFormProps extends Omit<ComponentProps<"div">, "children"> {

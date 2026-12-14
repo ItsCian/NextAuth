@@ -1,13 +1,7 @@
 "use client";
 
 import { CircleCheck } from "lucide-react";
-import { type FormEvent, useState } from "react";
-
-import { FormAlert, FormHeader } from "@/components/auth/form-parts";
-import { OtpVerificationForm } from "@/components/auth/otp-verification-form";
-import { PasswordInput } from "@/components/auth/password-input";
-import { PasswordStrength } from "@/components/auth/password-strength";
-import { StepSlider } from "@/components/auth/step-slider";
+import { type ComponentProps, type FormEvent, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Field,
@@ -18,19 +12,23 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { OtpVerificationForm } from "@/features/auth/components/forms/otp-verification-form";
+import { AuthCard } from "@/features/auth/components/parts/auth-card";
+import {
+  FormAlert,
+  FormHeader,
+} from "@/features/auth/components/parts/form-parts";
+import { PasswordInput } from "@/features/auth/components/parts/password-input";
+import { PasswordStrength } from "@/features/auth/components/parts/password-strength";
+import { StepSlider } from "@/features/auth/components/parts/step-slider";
 
-export interface PasswordResetFlowProps {
+interface ForgotPasswordFormProps
+  extends Omit<ComponentProps<"div">, "children"> {
   /** Send a code. Resolve even if no account exists for this email. */
   onRequestCode: (email: string) => Promise<void>;
   /** Check the code and return a short-lived reset token. */
   onVerifyCode: (email: string, code: string) => Promise<string>;
   onResetPassword: (token: string, password: string) => Promise<void>;
-  /** The signed-in user's email. When set, the user isn't asked to type it. */
-  email?: string;
-  /** Shows a Cancel button on the first step. */
-  onCancel?: () => void;
-  /** Called from the success screen. Without it, the screen links to /login. */
-  onDone?: () => void;
 }
 
 type FieldName = "email" | "password" | "confirmPassword";
@@ -44,17 +42,14 @@ function focusFirst(form: HTMLFormElement, errors: Errors) {
     ?.focus();
 }
 
-export function PasswordResetFlow({
+export function ForgotPasswordForm({
   onRequestCode,
   onVerifyCode,
   onResetPassword,
-  email: accountEmail,
-  onCancel,
-  onDone,
-}: PasswordResetFlowProps) {
+  ...props
+}: ForgotPasswordFormProps) {
   const [step, setStep] = useState(STEPS.email);
-  const [typedEmail, setEmail] = useState("");
-  const email = accountEmail ?? typedEmail;
+  const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -150,64 +145,44 @@ export function PasswordResetFlow({
     <form noValidate method="post" onSubmit={handleEmail}>
       <FieldGroup className="gap-4">
         <FormHeader
-          title={
-            accountEmail ? "Change your password" : "Forgot your password?"
-          }
-          description={
-            accountEmail
-              ? `We'll send a 6-digit code to ${accountEmail}.`
-              : "Enter your email and we'll send you a 6-digit code."
-          }
+          title="Forgot your password?"
+          description="Enter your email and we'll send you a 6-digit code."
         />
         {step === STEPS.email && alert}
 
-        {!accountEmail && (
-          <Field data-invalid={!!errors.email} className="gap-1.5">
-            <FieldLabel htmlFor="reset-email">Email</FieldLabel>
-            <Input
-              id="reset-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="m@example.com"
-              required
-              disabled={isLoading}
-              value={email}
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? "reset-email-error" : undefined}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                clearError("email");
-              }}
-            />
-            {errors.email && (
-              <FieldError id="reset-email-error">{errors.email}</FieldError>
-            )}
-          </Field>
-        )}
+        <Field data-invalid={!!errors.email} className="gap-1.5">
+          <FieldLabel htmlFor="reset-email">Email</FieldLabel>
+          <Input
+            id="reset-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="m@example.com"
+            required
+            disabled={isLoading}
+            value={email}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "reset-email-error" : undefined}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              clearError("email");
+            }}
+          />
+          {errors.email && (
+            <FieldError id="reset-email-error">{errors.email}</FieldError>
+          )}
+        </Field>
 
         <Field>
           <Button type="submit" disabled={isLoading}>
             {isLoading && <Spinner />}
             {isLoading ? "Sending..." : "Send code"}
           </Button>
-          {onCancel && (
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={onCancel}
-              disabled={isLoading}
-            >
-              Cancel
-            </Button>
-          )}
         </Field>
 
-        {!accountEmail && (
-          <FieldDescription className="text-center">
-            Remembered it? <a href="/login">Back to log in</a>
-          </FieldDescription>
-        )}
+        <FieldDescription className="text-center">
+          Remembered it? <a href="/login">Back to log in</a>
+        </FieldDescription>
       </FieldGroup>
     </form>
   );
@@ -322,34 +297,23 @@ export function PasswordResetFlow({
         title="Password updated"
         description="You can now log in with your new password."
       />
-      {onDone ? (
-        <Button
-          type="button"
-          className="w-full"
-          onClick={() => {
-            startOver();
-            onDone();
-          }}
-        >
-          Done
-        </Button>
-      ) : (
-        <a href="/login" className={buttonVariants({ className: "w-full" })}>
-          Back to log in
-        </a>
-      )}
+      <a href="/login" className={buttonVariants({ className: "w-full" })}>
+        Back to log in
+      </a>
     </FieldGroup>
   );
 
   return (
-    <StepSlider
-      step={step}
-      panels={[
-        { id: "email", content: emailPanel },
-        { id: "code", content: codePanel },
-        { id: "password", content: passwordPanel },
-        { id: "done", content: donePanel },
-      ]}
-    />
+    <AuthCard {...props}>
+      <StepSlider
+        step={step}
+        panels={[
+          { id: "email", content: emailPanel },
+          { id: "code", content: codePanel },
+          { id: "password", content: passwordPanel },
+          { id: "done", content: donePanel },
+        ]}
+      />
+    </AuthCard>
   );
 }

@@ -1,13 +1,13 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AccountSwitcher } from "@/components/auth/account-switcher";
-import { AddAccountButton } from "@/components/auth/add-another-button";
-import { LogoutButton } from "@/components/auth/logout-button";
-import { SettingsButton } from "@/components/auth/settings-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { auth } from "@/lib/auth";
+import { AccountSwitcher } from "@/features/auth/components/account/account-switcher";
+import { AddAccountButton } from "@/features/auth/components/account/add-account-button";
+import { LogoutButton } from "@/features/auth/components/account/logout-button";
+import { SettingsButton } from "@/features/auth/components/account/settings-button";
+import { auth } from "@/lib/auth/server";
 
 async function UserInfo() {
   const session = await auth.api.getSession({ headers: await headers() });

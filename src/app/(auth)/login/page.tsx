@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 
-import { LoginForm } from "@/components/auth/login-form";
-import { authClient } from "@/lib/auth-client";
+import { LoginForm } from "@/features/auth/components/forms/login-form";
+import { authClient } from "@/lib/auth/client";
 
 export default function LoginPage() {
   const router = useRouter();

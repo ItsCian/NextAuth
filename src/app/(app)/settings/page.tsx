@@ -1,11 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-
-import { ChangePasswordCard } from "@/components/auth/change-password-card";
 import { Spinner } from "@/components/ui/spinner";
-import { authClient } from "@/lib/auth-client";
-import { passwordReset } from "@/lib/password-reset";
+import { passwordReset } from "@/features/auth/api/password-reset";
+import { ChangePasswordCard } from "@/features/auth/components/account/change-password-card";
+import { authClient } from "@/lib/auth/client";
 
 export default function SettingsPage() {
   const router = useRouter();

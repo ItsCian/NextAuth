@@ -1,4 +1,4 @@
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth/client";
 
 // Better Auth checks the code again on reset, so the "token" carries both values.
 export const passwordReset = {

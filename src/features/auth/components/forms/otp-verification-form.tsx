@@ -2,8 +2,6 @@
 
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
-
-import { FormAlert, FormHeader } from "@/components/auth/form-parts";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -18,6 +16,10 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
+import {
+  FormAlert,
+  FormHeader,
+} from "@/features/auth/components/parts/form-parts";
 import { cn } from "@/lib/utils";
 
 const SLOTS = ["first", "second", "third", "fourth", "fifth", "sixth"];

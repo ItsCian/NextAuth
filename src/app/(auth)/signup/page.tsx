@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
-import { SignupForm } from "@/components/auth/signup-form";
-import { authClient } from "@/lib/auth-client";
+import { SignupForm } from "@/features/auth/components/forms/signup-form";
+import { authClient } from "@/lib/auth/client";
 
 export default function SignupPage() {
   const router = useRouter();

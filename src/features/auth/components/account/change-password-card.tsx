@@ -1,10 +1,10 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import {
   PasswordResetFlow,
   type PasswordResetFlowProps,
-} from "@/components/auth/password-reset-flow";
-import { Card } from "@/components/ui/card";
+} from "@/features/auth/components/forms/password-reset-flow";
 
 export function ChangePasswordCard(
   props: PasswordResetFlowProps & { email: string },

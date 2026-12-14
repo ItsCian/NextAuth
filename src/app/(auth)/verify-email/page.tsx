@@ -2,10 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-
-import { AuthCard } from "@/components/auth/auth-card";
-import { OtpVerificationForm } from "@/components/auth/otp-verification-form";
-import { authClient } from "@/lib/auth-client";
+import { OtpVerificationForm } from "@/features/auth/components/forms/otp-verification-form";
+import { AuthCard } from "@/features/auth/components/parts/auth-card";
+import { authClient } from "@/lib/auth/client";
 
 function VerifyEmail() {
   const router = useRouter();

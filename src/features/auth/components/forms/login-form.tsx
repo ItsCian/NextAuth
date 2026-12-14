@@ -1,14 +1,6 @@
 "use client";
 
 import { type ComponentProps, type FormEvent, useState } from "react";
-
-import { AuthCard } from "@/components/auth/auth-card";
-import { FormAlert, FormHeader } from "@/components/auth/form-parts";
-import { PasswordInput } from "@/components/auth/password-input";
-import {
-  SocialButtons,
-  type SocialProvider,
-} from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -19,6 +11,16 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { AuthCard } from "@/features/auth/components/parts/auth-card";
+import {
+  FormAlert,
+  FormHeader,
+} from "@/features/auth/components/parts/form-parts";
+import { PasswordInput } from "@/features/auth/components/parts/password-input";
+import {
+  SocialButtons,
+  type SocialProvider,
+} from "@/features/auth/components/parts/social-buttons";
 
 interface LoginFormProps extends Omit<ComponentProps<"div">, "children"> {
   onLogin: (data: { email: string; password: string }) => Promise<void>;

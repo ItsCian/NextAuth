@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Spinner } from "@/components/ui/spinner";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth/server";
 
 async function SessionGuard({ children }: { children: React.ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
