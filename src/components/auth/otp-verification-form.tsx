@@ -50,7 +50,9 @@ export function OtpVerificationForm({
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "verifying" | "resending">("idle");
+  const [status, setStatus] = useState<"idle" | "verifying" | "resending">(
+    "idle",
+  );
   const [cooldown, setCooldown] = useState(RESEND_DELAY);
   const busy = status !== "idle";
 
@@ -98,7 +100,9 @@ export function OtpVerificationForm({
       setCooldown(RESEND_DELAY);
       setNotice("A new code is on its way.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to resend the code.");
+      setError(
+        err instanceof Error ? err.message : "Unable to resend the code.",
+      );
     } finally {
       setStatus("idle");
     }
@@ -111,18 +115,26 @@ export function OtpVerificationForm({
       return;
     }
     setError(null);
-    setFieldError(code ? "Enter all 6 digits." : "Verification code is required.");
+    setFieldError(
+      code ? "Enter all 6 digits." : "Verification code is required.",
+    );
     inputRef.current?.focus({ preventScroll: true });
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className={cn("w-full", className)}>
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className={cn("w-full", className)}
+    >
       <FieldGroup className="gap-4">
         <FormHeader title={title} description={description} />
 
         <FormAlert
           title={error ? "Verification failed" : "Check your details"}
-          message={error ?? (fieldError ? "Please fix the field marked in red." : null)}
+          message={
+            error ?? (fieldError ? "Please fix the field marked in red." : null)
+          }
         />
 
         <Field data-invalid={!!fieldError} className="items-center gap-1.5">
@@ -172,7 +184,12 @@ export function OtpVerificationForm({
             {status === "verifying" ? "Verifying..." : "Verify"}
           </Button>
           {onBack && (
-            <Button type="button" variant="ghost" onClick={onBack} disabled={busy}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={onBack}
+              disabled={busy}
+            >
               Back
             </Button>
           )}

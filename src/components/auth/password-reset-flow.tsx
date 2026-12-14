@@ -39,7 +39,9 @@ type Errors = Partial<Record<FieldName | "form", string>>;
 const STEPS = { email: 0, code: 1, password: 2, done: 3 };
 
 function focusFirst(form: HTMLFormElement, errors: Errors) {
-  form.querySelector<HTMLInputElement>(`[name="${Object.keys(errors)[0]}"]`)?.focus();
+  form
+    .querySelector<HTMLInputElement>(`[name="${Object.keys(errors)[0]}"]`)
+    ?.focus();
 }
 
 export function PasswordResetFlow({
@@ -61,7 +63,11 @@ export function PasswordResetFlow({
   const [attempt, setAttempt] = useState(0);
 
   function clearError(name: FieldName) {
-    setErrors((current) => ({ ...current, [name]: undefined, form: undefined }));
+    setErrors((current) => ({
+      ...current,
+      [name]: undefined,
+      form: undefined,
+    }));
   }
 
   async function run(action: () => Promise<void>) {
@@ -70,7 +76,10 @@ export function PasswordResetFlow({
       await action();
     } catch (err) {
       setErrors({
-        form: err instanceof Error ? err.message : "Something went wrong. Please try again.",
+        form:
+          err instanceof Error
+            ? err.message
+            : "Something went wrong. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -83,7 +92,8 @@ export function PasswordResetFlow({
 
     const next: Errors = {};
     if (!value) next.email = "Email is required.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) next.email = "Enter a valid email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      next.email = "Enter a valid email address.";
     setErrors(next);
     if (next.email) return focusFirst(event.currentTarget, next);
 
@@ -101,8 +111,10 @@ export function PasswordResetFlow({
     const next: Errors = {};
     if (!password) next.password = "Password is required.";
     else if (password.length < 8) next.password = "Use at least 8 characters.";
-    if (!confirmPassword) next.confirmPassword = "Please confirm your password.";
-    else if (password !== confirmPassword) next.confirmPassword = "Passwords do not match.";
+    if (!confirmPassword)
+      next.confirmPassword = "Please confirm your password.";
+    else if (password !== confirmPassword)
+      next.confirmPassword = "Passwords do not match.";
     setErrors(next);
     if (Object.keys(next).length) return focusFirst(event.currentTarget, next);
 
@@ -127,7 +139,9 @@ export function PasswordResetFlow({
       title={errors.form ? "Something went wrong" : "Check your details"}
       message={
         errors.form ??
-        (Object.values(errors).some(Boolean) ? "Please fix the fields marked in red." : null)
+        (Object.values(errors).some(Boolean)
+          ? "Please fix the fields marked in red."
+          : null)
       }
     />
   );
@@ -136,7 +150,9 @@ export function PasswordResetFlow({
     <form noValidate method="post" onSubmit={handleEmail}>
       <FieldGroup className="gap-4">
         <FormHeader
-          title={accountEmail ? "Change your password" : "Forgot your password?"}
+          title={
+            accountEmail ? "Change your password" : "Forgot your password?"
+          }
           description={
             accountEmail
               ? `We'll send a 6-digit code to ${accountEmail}.`
@@ -164,7 +180,9 @@ export function PasswordResetFlow({
                 clearError("email");
               }}
             />
-            {errors.email && <FieldError id="reset-email-error">{errors.email}</FieldError>}
+            {errors.email && (
+              <FieldError id="reset-email-error">{errors.email}</FieldError>
+            )}
           </Field>
         )}
 
@@ -174,7 +192,12 @@ export function PasswordResetFlow({
             {isLoading ? "Sending..." : "Send code"}
           </Button>
           {onCancel && (
-            <Button type="button" variant="ghost" onClick={onCancel} disabled={isLoading}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={onCancel}
+              disabled={isLoading}
+            >
               Cancel
             </Button>
           )}
@@ -208,7 +231,13 @@ export function PasswordResetFlow({
   const passwordPanel = (
     <form noValidate method="post" onSubmit={handlePassword}>
       {/* Lets password managers save the new password against the right account */}
-      <input type="email" autoComplete="username" value={email} readOnly hidden />
+      <input
+        type="email"
+        autoComplete="username"
+        value={email}
+        readOnly
+        hidden
+      />
       <FieldGroup className="gap-4">
         <FormHeader
           title="Set a new password"
@@ -226,7 +255,9 @@ export function PasswordResetFlow({
             disabled={isLoading}
             value={password}
             aria-invalid={!!errors.password}
-            aria-describedby={errors.password ? "new-password-error" : undefined}
+            aria-describedby={
+              errors.password ? "new-password-error" : undefined
+            }
             onChange={(e) => {
               setPassword(e.target.value);
               clearError("password");
@@ -240,7 +271,9 @@ export function PasswordResetFlow({
         </Field>
 
         <Field data-invalid={!!errors.confirmPassword} className="gap-1.5">
-          <FieldLabel htmlFor="new-password-confirm">Confirm password</FieldLabel>
+          <FieldLabel htmlFor="new-password-confirm">
+            Confirm password
+          </FieldLabel>
           <PasswordInput
             id="new-password-confirm"
             name="confirmPassword"
@@ -249,14 +282,18 @@ export function PasswordResetFlow({
             disabled={isLoading}
             value={confirmPassword}
             aria-invalid={!!errors.confirmPassword}
-            aria-describedby={errors.confirmPassword ? "new-password-confirm-error" : undefined}
+            aria-describedby={
+              errors.confirmPassword ? "new-password-confirm-error" : undefined
+            }
             onChange={(e) => {
               setConfirmPassword(e.target.value);
               clearError("confirmPassword");
             }}
           />
           {errors.confirmPassword && (
-            <FieldError id="new-password-confirm-error">{errors.confirmPassword}</FieldError>
+            <FieldError id="new-password-confirm-error">
+              {errors.confirmPassword}
+            </FieldError>
           )}
         </Field>
 
@@ -265,7 +302,12 @@ export function PasswordResetFlow({
             {isLoading && <Spinner />}
             {isLoading ? "Saving..." : "Reset password"}
           </Button>
-          <Button type="button" variant="ghost" onClick={startOver} disabled={isLoading}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={startOver}
+            disabled={isLoading}
+          >
             Start again
           </Button>
         </Field>

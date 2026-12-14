@@ -31,7 +31,7 @@ const stripeClient = new Stripe(stripeSecretKey, {
 });
 
 export const auth = betterAuth({
-  appName: "NextJS Template",
+  appName: "NextAuth",
   database: drizzleAdapter(db, {
     provider: "pg",
     schema,

@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-template",
+  "name": "nextauth",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -18,8 +18,6 @@
     "@better-auth/drizzle-adapter": "^1.7.30",
     "@better-auth/passkey": "^1.7.30",
     "@better-auth/stripe": "^1.7.30",
-    "@hugeicons/core-free-icons": "^4.5.0",
-    "@hugeicons/react": "^1.1.11",
     "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -28,7 +26,6 @@
     "input-otp": "^1.5.0",
     "lucide-react": "^1.90.0",
     "next": "16.5.1",
-    "open-bot-avatar": "^0.5.2",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

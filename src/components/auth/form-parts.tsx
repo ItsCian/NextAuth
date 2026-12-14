@@ -2,7 +2,13 @@ import { CircleAlert } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-export function FormHeader({ title, description }: { title: string; description: string }) {
+export function FormHeader({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
   return (
     <div className="flex flex-col items-center gap-2 text-center">
       <h1 className="text-2xl font-bold">{title}</h1>
@@ -13,7 +19,13 @@ export function FormHeader({ title, description }: { title: string; description:
   );
 }
 
-export function FormAlert({ title, message }: { title: string; message?: string | null }) {
+export function FormAlert({
+  title,
+  message,
+}: {
+  title: string;
+  message?: string | null;
+}) {
   if (!message) return null;
 
   return (

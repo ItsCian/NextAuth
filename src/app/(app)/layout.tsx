@@ -11,11 +11,7 @@ async function SessionGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense
       fallback={

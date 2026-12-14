@@ -5,7 +5,10 @@ import { type ComponentProps, type FormEvent, useState } from "react";
 import { AuthCard } from "@/components/auth/auth-card";
 import { FormAlert, FormHeader } from "@/components/auth/form-parts";
 import { PasswordInput } from "@/components/auth/password-input";
-import { SocialButtons, type SocialProvider } from "@/components/auth/social-buttons";
+import {
+  SocialButtons,
+  type SocialProvider,
+} from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -24,12 +27,20 @@ interface LoginFormProps extends Omit<ComponentProps<"div">, "children"> {
 
 type Errors = { email?: string; password?: string; form?: string };
 
-export function LoginForm({ onLogin, onSocialLogin, ...props }: LoginFormProps) {
+export function LoginForm({
+  onLogin,
+  onSocialLogin,
+  ...props
+}: LoginFormProps) {
   const [errors, setErrors] = useState<Errors>({});
   const [isLoading, setIsLoading] = useState(false);
 
   function clearError(name: "email" | "password") {
-    setErrors((current) => ({ ...current, [name]: undefined, form: undefined }));
+    setErrors((current) => ({
+      ...current,
+      [name]: undefined,
+      form: undefined,
+    }));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -41,7 +52,8 @@ export function LoginForm({ onLogin, onSocialLogin, ...props }: LoginFormProps) 
 
     const next: Errors = {};
     if (!email) next.email = "Email is required.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Enter a valid email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      next.email = "Enter a valid email address.";
     if (!password) next.password = "Password is required.";
     setErrors(next);
 
@@ -56,7 +68,10 @@ export function LoginForm({ onLogin, onSocialLogin, ...props }: LoginFormProps) 
       await onLogin({ email, password });
     } catch (err) {
       setErrors({
-        form: err instanceof Error ? err.message : "Unable to log in. Please try again.",
+        form:
+          err instanceof Error
+            ? err.message
+            : "Unable to log in. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -66,15 +81,25 @@ export function LoginForm({ onLogin, onSocialLogin, ...props }: LoginFormProps) 
   return (
     <AuthCard {...props}>
       {/* method="post" keeps credentials out of the URL if submitted before hydration */}
-      <form noValidate method="post" onSubmit={handleSubmit} className="p-6 md:p-8">
+      <form
+        noValidate
+        method="post"
+        onSubmit={handleSubmit}
+        className="p-6 md:p-8"
+      >
         <FieldGroup className="gap-4">
-          <FormHeader title="Welcome back" description="Log in to your Acme Inc account" />
+          <FormHeader
+            title="Welcome back"
+            description="Log in to your Acme Inc account"
+          />
 
           <FormAlert
             title={errors.form ? "Login failed" : "Check your details"}
             message={
               errors.form ??
-              (errors.email || errors.password ? "Please fix the fields marked in red." : null)
+              (errors.email || errors.password
+                ? "Please fix the fields marked in red."
+                : null)
             }
           />
 
@@ -92,7 +117,9 @@ export function LoginForm({ onLogin, onSocialLogin, ...props }: LoginFormProps) 
               required
               disabled={isLoading}
             />
-            {errors.email && <FieldError id="login-email-error">{errors.email}</FieldError>}
+            {errors.email && (
+              <FieldError id="login-email-error">{errors.email}</FieldError>
+            )}
           </Field>
 
           <Field data-invalid={!!errors.password} className="gap-1.5">
@@ -109,13 +136,19 @@ export function LoginForm({ onLogin, onSocialLogin, ...props }: LoginFormProps) 
               id="login-password"
               name="password"
               aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "login-password-error" : undefined}
+              aria-describedby={
+                errors.password ? "login-password-error" : undefined
+              }
               onChange={() => clearError("password")}
               autoComplete="current-password"
               required
               disabled={isLoading}
             />
-            {errors.password && <FieldError id="login-password-error">{errors.password}</FieldError>}
+            {errors.password && (
+              <FieldError id="login-password-error">
+                {errors.password}
+              </FieldError>
+            )}
           </Field>
 
           <Field>

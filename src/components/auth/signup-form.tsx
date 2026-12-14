@@ -13,7 +13,10 @@ import { FormAlert, FormHeader } from "@/components/auth/form-parts";
 import { OtpVerificationForm } from "@/components/auth/otp-verification-form";
 import { PasswordInput } from "@/components/auth/password-input";
 import { PasswordStrength } from "@/components/auth/password-strength";
-import { SocialButtons, type SocialProvider } from "@/components/auth/social-buttons";
+import {
+  SocialButtons,
+  type SocialProvider,
+} from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -38,7 +41,12 @@ interface SignupFormProps extends Omit<ComponentProps<"div">, "children"> {
   onSocialLogin?: (provider: SocialProvider) => void;
 }
 
-type FieldName = "firstName" | "lastName" | "email" | "password" | "confirmPassword";
+type FieldName =
+  | "firstName"
+  | "lastName"
+  | "email"
+  | "password"
+  | "confirmPassword";
 type Errors = Partial<Record<FieldName | "form", string>>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,13 +60,16 @@ function validate(values: Record<FieldName, string>) {
   if (!lastName.trim()) errors.lastName = "Last name is required.";
 
   if (!email.trim()) errors.email = "Email is required.";
-  else if (!EMAIL.test(email.trim())) errors.email = "Enter a valid email address.";
+  else if (!EMAIL.test(email.trim()))
+    errors.email = "Enter a valid email address.";
 
   if (!password) errors.password = "Password is required.";
   else if (password.length < 8) errors.password = "Use at least 8 characters.";
 
-  if (!confirmPassword) errors.confirmPassword = "Please confirm your password.";
-  else if (password !== confirmPassword) errors.confirmPassword = "Passwords do not match.";
+  if (!confirmPassword)
+    errors.confirmPassword = "Please confirm your password.";
+  else if (password !== confirmPassword)
+    errors.confirmPassword = "Passwords do not match.";
 
   return errors;
 }
@@ -98,14 +109,24 @@ export function SignupForm({
   }, [isOtp]);
 
   function clearError(name: FieldName) {
-    setErrors((current) => ({ ...current, [name]: undefined, form: undefined }));
+    setErrors((current) => ({
+      ...current,
+      [name]: undefined,
+      form: undefined,
+    }));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
 
-    const next = validate({ firstName, lastName, email, password, confirmPassword });
+    const next = validate({
+      firstName,
+      lastName,
+      email,
+      password,
+      confirmPassword,
+    });
     setErrors(next);
 
     const firstInvalid = Object.keys(next)[0];
@@ -126,7 +147,10 @@ export function SignupForm({
       setStep("otp");
     } catch (err) {
       setErrors({
-        form: err instanceof Error ? err.message : "Something went wrong. Please try again.",
+        form:
+          err instanceof Error
+            ? err.message
+            : "Something went wrong. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -137,7 +161,8 @@ export function SignupForm({
     ([key, message]) => key !== "form" && message,
   );
   const alertMessage =
-    errors.form ?? (hasFieldErrors ? "Please fix the fields marked in red." : null);
+    errors.form ??
+    (hasFieldErrors ? "Please fix the fields marked in red." : null);
 
   return (
     <AuthCard {...props}>
@@ -178,14 +203,18 @@ export function SignupForm({
                       disabled={isLoading}
                       value={firstName}
                       aria-invalid={!!errors.firstName}
-                      aria-describedby={errors.firstName ? "first-name-error" : undefined}
+                      aria-describedby={
+                        errors.firstName ? "first-name-error" : undefined
+                      }
                       onChange={(e) => {
                         setFirstName(e.target.value);
                         clearError("firstName");
                       }}
                     />
                     {errors.firstName && (
-                      <FieldError id="first-name-error">{errors.firstName}</FieldError>
+                      <FieldError id="first-name-error">
+                        {errors.firstName}
+                      </FieldError>
                     )}
                   </Field>
                   <Field data-invalid={!!errors.lastName} className="gap-1.5">
@@ -199,14 +228,18 @@ export function SignupForm({
                       disabled={isLoading}
                       value={lastName}
                       aria-invalid={!!errors.lastName}
-                      aria-describedby={errors.lastName ? "last-name-error" : undefined}
+                      aria-describedby={
+                        errors.lastName ? "last-name-error" : undefined
+                      }
                       onChange={(e) => {
                         setLastName(e.target.value);
                         clearError("lastName");
                       }}
                     />
                     {errors.lastName && (
-                      <FieldError id="last-name-error">{errors.lastName}</FieldError>
+                      <FieldError id="last-name-error">
+                        {errors.lastName}
+                      </FieldError>
                     )}
                   </Field>
                 </div>
@@ -223,14 +256,18 @@ export function SignupForm({
                     disabled={isLoading}
                     value={email}
                     aria-invalid={!!errors.email}
-                    aria-describedby={errors.email ? "signup-email-error" : undefined}
+                    aria-describedby={
+                      errors.email ? "signup-email-error" : undefined
+                    }
                     onChange={(e) => {
                       setEmail(e.target.value);
                       clearError("email");
                     }}
                   />
                   {errors.email && (
-                    <FieldError id="signup-email-error">{errors.email}</FieldError>
+                    <FieldError id="signup-email-error">
+                      {errors.email}
+                    </FieldError>
                   )}
                 </Field>
 
@@ -244,7 +281,9 @@ export function SignupForm({
                     disabled={isLoading}
                     aria-invalid={!!errors.password}
                     aria-describedby={
-                      errors.password ? "password-error signup-password-help" : "signup-password-help"
+                      errors.password
+                        ? "password-error signup-password-help"
+                        : "signup-password-help"
                     }
                     value={password}
                     onChange={(e) => {
@@ -254,13 +293,23 @@ export function SignupForm({
                     }}
                   />
                   {errors.password && (
-                    <FieldError id="password-error">{errors.password}</FieldError>
+                    <FieldError id="password-error">
+                      {errors.password}
+                    </FieldError>
                   )}
-                  <PasswordStrength id="signup-password-help" password={password} />
+                  <PasswordStrength
+                    id="signup-password-help"
+                    password={password}
+                  />
                 </Field>
 
-                <Field data-invalid={!!errors.confirmPassword} className="gap-1.5">
-                  <FieldLabel htmlFor="confirm-password">Confirm password</FieldLabel>
+                <Field
+                  data-invalid={!!errors.confirmPassword}
+                  className="gap-1.5"
+                >
+                  <FieldLabel htmlFor="confirm-password">
+                    Confirm password
+                  </FieldLabel>
                   <PasswordInput
                     id="confirm-password"
                     name="confirmPassword"
@@ -268,7 +317,9 @@ export function SignupForm({
                     required
                     disabled={isLoading}
                     aria-invalid={!!errors.confirmPassword}
-                    aria-describedby={errors.confirmPassword ? "confirm-error" : undefined}
+                    aria-describedby={
+                      errors.confirmPassword ? "confirm-error" : undefined
+                    }
                     value={confirmPassword}
                     onChange={(e) => {
                       setConfirmPassword(e.target.value);
@@ -276,7 +327,9 @@ export function SignupForm({
                     }}
                   />
                   {errors.confirmPassword && (
-                    <FieldError id="confirm-error">{errors.confirmPassword}</FieldError>
+                    <FieldError id="confirm-error">
+                      {errors.confirmPassword}
+                    </FieldError>
                   )}
                 </Field>
 
@@ -288,7 +341,10 @@ export function SignupForm({
                 </Field>
 
                 {onSocialLogin && (
-                  <SocialButtons onSelect={onSocialLogin} disabled={isLoading} />
+                  <SocialButtons
+                    onSelect={onSocialLogin}
+                    disabled={isLoading}
+                  />
                 )}
 
                 <FieldDescription className="text-center">

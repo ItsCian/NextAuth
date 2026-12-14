@@ -28,8 +28,8 @@ export function AuthCard({ children, className, ...props }: AuthCardProps) {
         </div>
       </Card>
       <FieldDescription className="px-6 text-center text-balance">
-        By continuing, you agree to our <a href="/terms">Terms of Service</a> and{" "}
-        <a href="/privacy">Privacy Policy</a>.
+        By continuing, you agree to our <a href="/terms">Terms of Service</a>{" "}
+        and <a href="/privacy">Privacy Policy</a>.
       </FieldDescription>
     </div>
   );
