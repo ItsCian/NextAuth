@@ -1,0 +1,51 @@
+{
+  "name": "@itscian/create-nextauth-app",
+  "version": "0.1.0",
+  "description": "Create a Next.js 16 app with Better Auth, Drizzle and shadcn/ui, with only the features you pick: email codes, passkeys, two-factor, organizations, Stripe.",
+  "keywords": [
+    "create",
+    "next.js",
+    "better-auth",
+    "drizzle",
+    "shadcn",
+    "starter",
+    "template",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItsCian/NextAuth.git",
+    "directory": "cli"
+  },
+  "type": "module",
+  "bin": {
+    "create-nextauth-app": "index.ts"
+  },
+  "files": [
+    "index.ts",
+    "lib/*.ts",
+    "!lib/*.test.ts",
+    "overlays",
+    "template",
+    "README.md"
+  ],
+  "engines": {
+    "bun": ">=1.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "start": "bun index.ts",
+    "test": "bun test",
+    "check": "bun scripts/check-combinations.ts",
+    "prepack": "bun scripts/bundle-template.ts",
+    "postpack": "bun scripts/bundle-template.ts --clean"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  }
+}

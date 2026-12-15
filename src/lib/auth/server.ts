@@ -19,6 +19,7 @@ import { env } from "@/lib/env";
 /** Shown in authenticator apps and in the browser's passkey prompts. */
 const APP_NAME = "NextAuth";
 
+// #if stripe
 /** Stripe billing, added only when both Stripe keys are set. */
 const stripePlugins = env.stripe
   ? [
@@ -31,11 +32,11 @@ const stripePlugins = env.stripe
       }),
     ]
   : [];
+// #endif
 
 /**
- * The Better Auth server: email and password with email codes, optional
- * Google sign-in, two-factor, passkeys, organizations, admin, several
- * accounts per browser and optional Stripe.
+ * The Better Auth server: email and password, optional Google sign-in,
+ * and the plugins listed below.
  *
  * Server only. Browser code uses `authClient` from `@/lib/auth/client`.
  */
@@ -48,12 +49,21 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    // #if otp
     requireEmailVerification: true,
+    // #else
+    // async sendResetPassword({ user, url }) {
+    //   // Development only. Replace with your email service before going live.
+    //   console.log(`[RESET] Password reset link for ${user.email}: ${url}`);
+    // },
+    // #endif
     revokeSessionsOnPasswordReset: true,
   },
+  // #if otp
   emailVerification: {
     autoSignInAfterVerification: true,
   },
+  // #endif
   socialProviders: env.google
     ? {
         google: {
@@ -63,6 +73,7 @@ export const auth = betterAuth({
       }
     : {},
   plugins: [
+    // #if otp
     emailOTP({
       overrideDefaultEmailVerification: true,
       sendVerificationOnSignUp: true,
@@ -71,17 +82,23 @@ export const auth = betterAuth({
         console.log(`[OTP] ${type} for ${email}: ${otp}`);
       },
     }),
+    // #endif
+    // #if twofactor
     // Authenticator app (TOTP) and backup codes only. Email codes are left
     // off on purpose: the password can already be reset by email, so an email
     // second factor would let one inbox unlock the whole account.
     twoFactor(),
+    // #endif
+    // #if passkey
     // A passkey only works on the domain it was created for (the rpID).
     // Without it, the plugin would fall back to "localhost" in production.
     passkey({
       rpID: new URL(env.authUrl).hostname,
       rpName: APP_NAME,
     }),
+    // #endif
     admin(),
+    // #if org
     organization({
       // Inviting someone again replaces their pending invitation.
       cancelPendingInvitationsOnReInvite: true,
@@ -93,11 +110,14 @@ export const auth = betterAuth({
         );
       },
     }),
+    // #endif
     lastLoginMethod(),
     multiSession({
       maximumSessions: 5,
     }),
+    // #if stripe
     ...stripePlugins,
+    // #endif
     nextCookies(), // keep this LAST
   ],
 });

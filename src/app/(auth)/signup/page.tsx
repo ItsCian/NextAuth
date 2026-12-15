@@ -10,7 +10,7 @@ import { withRedirect } from "@/lib/auth/redirect";
 
 /**
  * Create an account, then confirm the email with a code. Afterwards the user
- * goes to `redirectTo` (e.g. an invitation) or the dashboard.
+ * goes to `redirectTo` (the page they were trying to open) or the dashboard.
  */
 export default function SignupPage() {
   const router = useRouter();

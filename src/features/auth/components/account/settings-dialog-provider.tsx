@@ -53,7 +53,9 @@ export function SettingsDialogProvider({ children }: { children: ReactNode }) {
             name: session.user.name,
             email: session.user.email,
             image: session.user.image,
+            // #if twofactor
             twoFactorEnabled: !!session.user.twoFactorEnabled,
+            // #endif
           }}
         />
       )}

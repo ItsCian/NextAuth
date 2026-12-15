@@ -15,7 +15,11 @@ const geistMono = Geist_Mono({
 /** Default title and description, which pages can override. */
 export const metadata: Metadata = {
   title: "NextAuth",
+  // #if auth
   description: "Authentication starter built with Next.js and Better Auth",
+  // #else
+  // description: "Starter built with Next.js",
+  // #endif
 };
 
 /** Root HTML shell: fonts, global styles and a full-height body. */

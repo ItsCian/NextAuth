@@ -20,11 +20,17 @@ export const authRelations = defineRelationsPart(
     session,
     account,
     verification,
+    // #if twofactor
     twoFactor,
+    // #endif
+    // #if passkey
     passkey,
+    // #endif
+    // #if org
     organization,
     member,
     invitation,
+    // #endif
   },
   (r) => ({
     user: {
@@ -36,14 +42,19 @@ export const authRelations = defineRelationsPart(
         from: r.user.id,
         to: r.account.userId,
       }),
+      // #if twofactor
       twoFactors: r.many.twoFactor({
         from: r.user.id,
         to: r.twoFactor.userId,
       }),
+      // #endif
+      // #if passkey
       passkeys: r.many.passkey({
         from: r.user.id,
         to: r.passkey.userId,
       }),
+      // #endif
+      // #if org
       members: r.many.member({
         from: r.user.id,
         to: r.member.userId,
@@ -52,6 +63,7 @@ export const authRelations = defineRelationsPart(
         from: r.user.id,
         to: r.invitation.inviterId,
       }),
+      // #endif
     },
     session: {
       user: r.one.user({
@@ -65,18 +77,23 @@ export const authRelations = defineRelationsPart(
         to: r.user.id,
       }),
     },
+    // #if twofactor
     twoFactor: {
       user: r.one.user({
         from: r.twoFactor.userId,
         to: r.user.id,
       }),
     },
+    // #endif
+    // #if passkey
     passkey: {
       user: r.one.user({
         from: r.passkey.userId,
         to: r.user.id,
       }),
     },
+    // #endif
+    // #if org
     organization: {
       members: r.many.member({
         from: r.organization.id,
@@ -107,5 +124,6 @@ export const authRelations = defineRelationsPart(
         to: r.user.id,
       }),
     },
+    // #endif
   }),
 );

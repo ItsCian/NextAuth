@@ -60,8 +60,8 @@ interface OtpVerificationFormProps {
 }
 
 /**
- * Six-digit code entry, with resend and back buttons. Shared by email
- * verification, password reset and two-factor.
+ * Six-digit code entry, with resend and back buttons. Shared by every step
+ * that asks for a code.
  */
 export function OtpVerificationForm({
   title = "Verify your email",

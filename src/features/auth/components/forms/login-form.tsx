@@ -34,6 +34,7 @@ interface LoginFormProps extends Omit<ComponentProps<"div">, "children"> {
   onLogin: (data: { email: string; password: string }) => Promise<void>;
   /** Start a social login. Shows the social buttons when given. */
   onSocialLogin?: (provider: SocialProvider) => void;
+  // #if passkey
   /**
    * Log in with a passkey. Shows a "Log in with a passkey" button and offers
    * saved passkeys in the email field's autofill list.
@@ -43,6 +44,7 @@ interface LoginFormProps extends Omit<ComponentProps<"div">, "children"> {
    * @returns `true` once logged in, `false` if the prompt was closed.
    */
   onPasskeyLogin?: (options: { autoFill: boolean }) => Promise<boolean>;
+  // #endif
   /** Target of the "Sign up" link, to carry a redirect along. */
   signupHref?: string;
 }
@@ -50,20 +52,26 @@ interface LoginFormProps extends Omit<ComponentProps<"div">, "children"> {
 type Errors = { email?: string; password?: string; form?: string };
 
 /**
- * The log in screen: email and password, plus a passkey and social logins
- * when their handlers are given.
+ * The log in screen: email and password, plus other ways to log in when
+ * their handlers are given.
  */
 export function LoginForm({
   onLogin,
   onSocialLogin,
+  // #if passkey
   onPasskeyLogin,
+  // #endif
   signupHref = "/signup",
   ...props
 }: LoginFormProps) {
   const [errors, setErrors] = useState<Errors>({});
   const [isLoading, setIsLoading] = useState(false);
+  // #if passkey
   const [isPasskeyLoading, setIsPasskeyLoading] = useState(false);
   const busy = isLoading || isPasskeyLoading;
+  // #else
+  // const busy = isLoading;
+  // #endif
 
   /** Shows the message of a failed login in the form's alert. */
   function showError(err: unknown) {
@@ -75,6 +83,7 @@ export function LoginForm({
     });
   }
 
+  // #if passkey
   /**
    * Arms passkey autofill: the browser lists saved passkeys under the email
    * field, and this request finishes once the user picks one.
@@ -103,6 +112,7 @@ export function LoginForm({
     // The prompt replaced the autofill request, so arm it again.
     if (!loggedIn) startPasskeyAutofill();
   }
+  // #endif
 
   function clearError(name: "email" | "password") {
     setErrors((current) => ({
@@ -176,8 +186,12 @@ export function LoginForm({
               aria-describedby={errors.email ? "login-email-error" : undefined}
               onChange={() => clearError("email")}
               type="email"
+              // #if passkey
               // "webauthn" lets the browser list saved passkeys here too
               autoComplete="username webauthn"
+              // #else
+              // autoComplete="username"
+              // #endif
               placeholder="m@example.com"
               required
               disabled={busy}
@@ -221,6 +235,7 @@ export function LoginForm({
               {isLoading && <Spinner />}
               {isLoading ? "Logging in..." : "Log in"}
             </Button>
+            {/* #if passkey */}
             {onPasskeyLogin && (
               <Button
                 type="button"
@@ -238,6 +253,7 @@ export function LoginForm({
                   : "Log in with a passkey"}
               </Button>
             )}
+            {/* #endif */}
           </Field>
 
           {onSocialLogin && (

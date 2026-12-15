@@ -11,5 +11,7 @@ const pool = new Pool({
 /** Drizzle client for the app's Postgres database, with the auth relations. */
 export const db = drizzle({
   client: pool,
+  // #if auth
   relations: authRelations,
+  // #endif
 });

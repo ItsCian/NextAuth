@@ -12,27 +12,39 @@ import { createAuthClient } from "better-auth/react";
 /** The Better Auth client for the browser, with the same plugins as the server. */
 export const authClient = createAuthClient({
   plugins: [
+    // #if otp
     emailOTPClient(),
+    // #endif
+    // #if twofactor
     twoFactorClient(),
+    // #endif
+    // #if passkey
     passkeyClient(),
+    // #endif
     adminClient(),
+    // #if org
     organizationClient(),
+    // #endif
     lastLoginMethodClient(),
     multiSessionClient(),
   ],
 });
 
 /**
- * The client's cached queries whose data belongs to one account (its
- * organizations, the active organization, membership and role, and its
- * passkeys), each with the signal that makes it fetch again.
+ * The client's cached queries whose data belongs to one account, each with
+ * the signal that makes it fetch again. Add a plugin's queries here when its
+ * data is per account.
  */
-const ACCOUNT_SCOPED_QUERIES = [
+const ACCOUNT_SCOPED_QUERIES: { query: string; signal: string }[] = [
+  // #if org
   { query: "listOrganizations", signal: "$listOrg" },
   { query: "activeOrganization", signal: "$activeOrgSignal" },
   { query: "activeMember", signal: "$activeMemberSignal" },
   { query: "activeMemberRole", signal: "$activeMemberRoleSignal" },
+  // #endif
+  // #if passkey
   { query: "listPasskeys", signal: "$listPasskeys" },
+  // #endif
 ];
 
 /** A cached query's store, as far as resetting it is concerned. */
@@ -57,7 +69,7 @@ function isStore(value: unknown): value is QueryStore {
  * Empties every account-scoped query and fetches it again. Call it when the
  * signed-in user changes: Better Auth only refreshes these after specific
  * requests, and switching account (multi-session), adding an account, or a
- * passkey or social login are not among them, so they would keep showing
+ * social login are not among them, so they would keep showing
  * the previous account's data.
  *
  * The data is emptied first so the UI shows a loading state, never the
