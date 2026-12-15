@@ -25,8 +25,8 @@ export async function listDeviceAccounts(): Promise<DeviceAccount[]> {
 
 /**
  * Makes another signed-in account the active one. The client session
- * refreshes by itself, and the previous account's cached data (organizations,
- * passkeys…) is cleared at once. Server-rendered pages need `router.refresh()`.
+ * refreshes by itself, and the previous account's cached data (see
+ * `refreshAccountData`) is cleared at once. Server-rendered pages need `router.refresh()`.
  *
  * @param token - The session token of the account to switch to.
  */

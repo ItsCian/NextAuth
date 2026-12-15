@@ -12,7 +12,7 @@ export const REDIRECT_PARAM = "redirectTo";
  * `/login?redirectTo=https://evil.com` can't send users to another site.
  *
  * @param value - The raw `redirectTo` query value.
- * @example safeRedirect("/accept-invitation/abc") // "/accept-invitation/abc"
+ * @example safeRedirect("/projects/abc") // "/projects/abc"
  * @example safeRedirect("//evil.com") // "/dashboard"
  */
 export function safeRedirect(value: string | null | undefined) {
@@ -36,8 +36,8 @@ export function safeRedirect(value: string | null | undefined) {
  *
  * @param path - The page to link to, such as `/signup`.
  * @param redirectTo - Where to go after that page, already validated.
- * @example withRedirect("/signup", "/accept-invitation/abc")
- *   // "/signup?redirectTo=%2Faccept-invitation%2Fabc"
+ * @example withRedirect("/signup", "/projects/abc")
+ *   // "/signup?redirectTo=%2Fprojects%2Fabc"
  */
 export function withRedirect(path: string, redirectTo: string) {
   if (redirectTo === DEFAULT_REDIRECT) return path;

@@ -9,8 +9,8 @@ import { authClient } from "@/lib/auth/client";
 import { withRedirect } from "@/lib/auth/redirect";
 
 /**
- * Log in with email and password, a passkey or Google. Afterwards the user
- * goes to `redirectTo` (e.g. an invitation) or the dashboard.
+ * Log in with any method the project offers. Afterwards the user goes to
+ * `redirectTo` (the page they were trying to open) or the dashboard.
  */
 export default function LoginPage() {
   const router = useRouter();
@@ -20,11 +20,10 @@ export default function LoginPage() {
     <LoginForm
       signupHref={withRedirect("/signup", redirectTo)}
       onLogin={async ({ email, password }) => {
-        const { data, error } = await authClient.signIn.email({
-          email,
-          password,
-        });
+        const result = await authClient.signIn.email({ email, password });
+        const { error } = result;
 
+        // #if otp
         if (error?.code === "EMAIL_NOT_VERIFIED") {
           await authClient.emailOtp.sendVerificationOtp({
             email,
@@ -38,22 +37,27 @@ export default function LoginPage() {
           );
           return;
         }
+        // #endif
         if (error) throw new Error(error.message ?? "Unable to log in.");
 
+        // #if twofactor
         // Password accepted, but the account has 2FA: no session yet, only a
         // short-lived two-factor cookie that the next page uses.
-        if (data && "twoFactorRedirect" in data) {
+        if (result.data && "twoFactorRedirect" in result.data) {
           router.push(withRedirect("/two-factor", redirectTo));
           return;
         }
+        // #endif
 
         router.push(redirectTo);
       }}
+      // #if passkey
       onPasskeyLogin={async (options) => {
         const loggedIn = await passkeyLogin.onPasskeyLogin(options);
         if (loggedIn) router.push(redirectTo);
         return loggedIn;
       }}
+      // #endif
       onSocialLogin={async (provider) => {
         await authClient.signIn.social({
           provider,

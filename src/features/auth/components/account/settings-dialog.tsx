@@ -40,7 +40,6 @@ import {
   passkeySettings,
   usePasskeys,
 } from "@/features/auth/api/passkeys";
-import { passwordReset } from "@/features/auth/api/password-reset";
 import { twoFactorSettings } from "@/features/auth/api/two-factor";
 import { ChangePasswordCard } from "@/features/auth/components/account/change-password-card";
 import { PasskeysCard } from "@/features/auth/components/account/passkeys-card";
@@ -60,16 +59,24 @@ export interface SettingsUser {
   name: string;
   email: string;
   image?: string | null;
+  // #if twofactor
   twoFactorEnabled: boolean;
+  // #endif
 }
 
-/**
- * Every section of the settings dialog, in sidebar order. The Organization
- * group only shows while an organization is the active workspace.
- */
+/** Sidebar groups, in order. */
+const GROUPS = [
+  "Account",
+  // #if org
+  "Organization",
+  // #endif
+] as const;
+
+/** Every section of the settings dialog, in sidebar order. */
 const SECTIONS = [
   { id: "profile", name: "Profile", icon: UserRound, group: "Account" },
   { id: "security", name: "Security", icon: ShieldCheck, group: "Account" },
+  // #if org
   {
     id: "organization",
     name: "General",
@@ -77,18 +84,16 @@ const SECTIONS = [
     group: "Organization",
   },
   { id: "members", name: "Members", icon: Users, group: "Organization" },
+  // #endif
 ] as const satisfies readonly {
   id: string;
   name: string;
   icon: LucideIcon;
-  group: "Account" | "Organization";
+  group: (typeof GROUPS)[number];
 }[];
 
 /** Id of a settings section, such as "security". */
 export type SettingsSection = (typeof SECTIONS)[number]["id"];
-
-/** Sidebar groups, in order. */
-const GROUPS = ["Account", "Organization"] as const;
 
 /**
  * Lets the cards fill the dialog's width, and stops them shrinking: the
@@ -118,6 +123,8 @@ export function SettingsDialog({
   defaultSection = "profile",
 }: SettingsDialogProps) {
   const [selected, setSelected] = useState<SettingsSection>(defaultSection);
+  // #if org
+  // The Organization group only shows while an organization is active.
   const { organization } = useActiveOrganization();
   const visible = SECTIONS.filter(
     (item) => item.group === "Account" || organization,
@@ -125,6 +132,10 @@ export function SettingsDialog({
   // After leaving or deleting the organization, its sections disappear:
   // fall back to the first section instead of showing nothing.
   const current = visible.find((item) => item.id === selected) ?? visible[0];
+  // #else
+  // const visible = SECTIONS;
+  // const current = visible.find((item) => item.id === selected) ?? visible[0];
+  // #endif
   const section = current.id;
   const setSection = setSelected;
 
@@ -133,7 +144,7 @@ export function SettingsDialog({
       <DialogContent className="overflow-hidden p-0 md:max-h-[600px] md:max-w-175 lg:max-w-200">
         <DialogTitle className="sr-only">Settings</DialogTitle>
         <DialogDescription className="sr-only">
-          Manage your profile, how you log in, and your organization.
+          Manage your profile and how you log in.
         </DialogDescription>
 
         <SidebarProvider className="min-h-0 items-start">
@@ -218,7 +229,7 @@ export function SettingsDialog({
 
 /**
  * The cards of one settings section, wired to their APIs.
- * Only the visible section is mounted, so e.g. passkeys load on demand.
+ * Only the visible section is mounted, so its data loads only when shown.
  */
 function SectionContent({
   section,
@@ -242,12 +253,13 @@ function SectionContent({
         <>
           <ChangePasswordCard
             key={user.id}
-            {...passwordReset}
             email={user.email}
-            onDone={() => {}}
             className={CARD_CLASS}
           />
+          {/* #if passkey */}
           <PasskeysSection />
+          {/* #endif */}
+          {/* #if twofactor */}
           {/* Keyed by user so switching accounts starts the flow fresh */}
           <TwoFactorCard
             key={user.id}
@@ -256,13 +268,18 @@ function SectionContent({
             email={user.email}
             className={CARD_CLASS}
           />
+          {/* #endif */}
         </>
       );
+    // #if org
     case "organization":
     case "members":
       return <OrganizationSection section={section} />;
+    // #endif
   }
 }
+
+// #if org
 
 /**
  * The active organization's General or Members card, wired to the
@@ -334,7 +351,9 @@ function OrganizationSection({
     />
   );
 }
+// #endif
 
+// #if passkey
 /** The passkeys card with its list. Kept separate so the list loads only when Security is shown. */
 function PasskeysSection() {
   const { passkeys, isLoading, error } = usePasskeys();
@@ -349,3 +368,4 @@ function PasskeysSection() {
     />
   );
 }
+// #endif

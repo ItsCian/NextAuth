@@ -11,6 +11,7 @@ function required(name: string): string {
   return value;
 }
 
+// #if auth
 /**
  * Reads two variables that only make sense together, such as an OAuth client
  * id and secret.
@@ -25,6 +26,7 @@ function optionalPair(first: string, second: string) {
   if (!a || !b) throw new Error(`${first} and ${second} must be set together`);
   return [a, b] as const;
 }
+// #endif
 
 /**
  * Every environment variable the app reads, validated once at startup.
@@ -32,13 +34,17 @@ function optionalPair(first: string, second: string) {
  */
 export const env = {
   databaseUrl: required("DATABASE_URL"),
+  // #if auth
   /**
-   * Public URL of the app, such as `https://example.com`. Passkeys are bound
-   * to its hostname, so it must match the domain users actually visit.
+   * Public URL of the app, such as `https://example.com`. It must match the
+   * domain users actually visit: links in emails and passkeys use it.
    */
   authUrl: required("BETTER_AUTH_URL"),
   /** [clientId, clientSecret] */
   google: optionalPair("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"),
+  // #if stripe
   /** [secretKey, webhookSecret] */
   stripe: optionalPair("STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"),
+  // #endif
+  // #endif
 };

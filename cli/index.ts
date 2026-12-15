@@ -3,9 +3,9 @@
  * create-nextauth-app: makes a new project from this template, with only the
  * features you pick.
  *
- *   bunx create-nextauth-app                 ask everything
- *   bunx create-nextauth-app my-app --yes    every feature, no questions
- *   bunx create-nextauth-app my-app --no-org --no-stripe --yes
+ *   bunx @itscian/create-nextauth-app                 ask everything
+ *   bunx @itscian/create-nextauth-app my-app --yes    every feature, no questions
+ *   bunx @itscian/create-nextauth-app my-app --no-org --no-stripe --yes
  *
  * Options: --yes, --dir <path>, --no-install, --no-git, and --<feature> or
  * --no-<feature> for auth, otp, passkey, twofactor, org, stripe.

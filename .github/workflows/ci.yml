@@ -11,8 +11,10 @@ jobs:
     env:
       # Dummy values: the build only needs them to exist, it never connects.
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/ci
+      # #if auth
       BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else
       BETTER_AUTH_URL: http://localhost:3000
+      # #endif
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

@@ -1,4 +1,4 @@
-# create-nextauth-app
+# @itscian/create-nextauth-app
 
 Create a [Next.js](https://nextjs.org) 16 app with [Better Auth](https://www.better-auth.com), [Drizzle ORM](https://orm.drizzle.team), PostgreSQL and [shadcn/ui](https://ui.shadcn.com), with only the features you pick.
 
@@ -7,7 +7,7 @@ Create a [Next.js](https://nextjs.org) 16 app with [Better Auth](https://www.bet
 You need [Bun](https://bun.sh) 1.3 or later.
 
 ```bash
-bunx create-nextauth-app
+bunx @itscian/create-nextauth-app
 ```
 
 It asks for:
@@ -25,9 +25,9 @@ Then it writes the project in a new folder, creates `.env` with a fresh `BETTER_
 ### Without questions
 
 ```bash
-bunx create-nextauth-app my-app --yes                       # every feature
-bunx create-nextauth-app my-app --no-org --no-stripe --yes  # all but these
-bunx create-nextauth-app my-app --no-auth --yes             # bare app shell
+bunx @itscian/create-nextauth-app my-app --yes                       # every feature
+bunx @itscian/create-nextauth-app my-app --no-org --no-stripe --yes  # all but these
+bunx @itscian/create-nextauth-app my-app --no-auth --yes             # bare app shell
 ```
 
 | Option | Effect |
@@ -56,7 +56,7 @@ To release a new version:
 ```bash
 cd cli
 npm version patch --no-git-tag-version   # or minor / major
-cd .. && git commit -am "Release create-nextauth-app" && git push
+cd .. && git commit -am "Release the CLI" && git push
 ```
 
 Before pushing, you can run the same checks locally: `bun test` and `bun run check` (in `cli/`, after `bun install` at the repository root).
