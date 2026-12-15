@@ -1,3 +1,4 @@
+/** Centers the auth cards (login, signup, 2FA...) on a muted background. */
 export default function AuthLayout({
   children,
 }: {

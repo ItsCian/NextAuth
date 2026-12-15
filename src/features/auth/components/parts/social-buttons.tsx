@@ -1,13 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Field, FieldSeparator } from "@/components/ui/field";
 
+/** Social sign-in providers with a button. Add a provider here and below. */
 export type SocialProvider = "google";
 
 interface SocialButtonsProps {
+  /** Called with the provider whose button was pressed. */
   onSelect: (provider: SocialProvider) => void;
+  /** Disables every button, e.g. while a form is submitting. */
   disabled?: boolean;
 }
 
+/**
+ * "Or continue with" divider and a button per social provider. Render it
+ * only when a provider is configured.
+ */
 export function SocialButtons({ onSelect, disabled }: SocialButtonsProps) {
   return (
     <>

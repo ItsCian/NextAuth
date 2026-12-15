@@ -2,6 +2,10 @@ import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 import { user } from "./user";
 
+/**
+ * A way to sign in to a user: the email and password (`providerId`
+ * "credential", with the password hash) or a social provider and its tokens.
+ */
 export const account = pgTable(
   "account",
   {

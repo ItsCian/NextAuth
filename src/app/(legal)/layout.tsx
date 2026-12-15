@@ -1,3 +1,4 @@
+/** Narrow reading column for the legal pages, with a link back to login. */
 export default function LegalLayout({
   children,
 }: {

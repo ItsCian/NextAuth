@@ -34,7 +34,7 @@ In development, verification codes are printed in the terminal (`[OTP] ...`). Re
 | --- | --- | --- |
 | `DATABASE_URL` | yes | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET` | yes in production | Secret used to sign sessions (`openssl rand -base64 32`) |
-| `BETTER_AUTH_URL` | yes in production | Public URL of the app |
+| `BETTER_AUTH_URL` | yes | Public URL of the app. Passkeys only work on this URL's domain |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | no | Google sign-in. Set both or neither |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | no | Stripe plugin. Set both or neither |
 | `POSTGRES_*` | for Docker | Used by `docker-compose.yml` |

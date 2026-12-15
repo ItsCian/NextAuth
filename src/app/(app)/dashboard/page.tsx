@@ -1,42 +1,57 @@
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { AccountSwitcher } from "@/features/auth/components/account/account-switcher";
-import { AddAccountButton } from "@/features/auth/components/account/add-account-button";
-import { LogoutButton } from "@/features/auth/components/account/logout-button";
-import { SettingsButton } from "@/features/auth/components/account/settings-button";
-import { getSession } from "@/lib/auth/session";
+import { Skeleton } from "@/components/ui/skeleton";
+import { requireSession } from "@/lib/auth/session";
+import { cn } from "@/lib/utils";
 
-async function UserInfo() {
-  const session = await getSession();
-  if (!session) redirect("/login");
+/** Greets the signed-in user. Redirects to `/login` without a session. */
+async function Welcome() {
+  const { user } = await requireSession();
+  const firstName = user.name.split(" ")[0];
 
   return (
-    <div className="text-sm">
-      <p className="font-medium">{session.user.name}</p>
-      <p className="text-muted-foreground">{session.user.email}</p>
-    </div>
+    <p className="text-sm text-muted-foreground">Welcome back, {firstName}.</p>
   );
 }
 
+/** Placeholder area, to be replaced with real content. */
+function Placeholder({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn("rounded-xl border border-dashed bg-muted/50", className)}
+    />
+  );
+}
+
+/**
+ * The dashboard, laid out like shadcn's "dashboard-01" block but empty:
+ * a row of stat cards, a chart area and a table area, ready to fill in.
+ */
 export default function DashboardPage() {
   return (
-    <main className="flex min-h-svh items-center justify-center bg-muted p-6">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Dashboard</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <Suspense fallback={<Spinner />}>
-            <UserInfo />
-          </Suspense>
-          <SettingsButton />
-          <AccountSwitcher />
-          <AddAccountButton />
-          <LogoutButton />
-        </CardContent>
-      </Card>
-    </main>
+    <div className="@container/main flex flex-1 flex-col gap-4 py-4 md:gap-6 md:py-6">
+      <div className="px-4 lg:px-6">
+        <Suspense fallback={<Skeleton className="h-5 w-40" />}>
+          <Welcome />
+        </Suspense>
+      </div>
+
+      {/* Stat cards */}
+      <div className="grid grid-cols-1 gap-4 px-4 lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+        <Placeholder className="h-32" />
+        <Placeholder className="h-32" />
+        <Placeholder className="h-32" />
+        <Placeholder className="h-32" />
+      </div>
+
+      {/* Chart */}
+      <div className="px-4 lg:px-6">
+        <Placeholder className="h-72" />
+      </div>
+
+      {/* Table */}
+      <div className="flex-1 px-4 lg:px-6">
+        <Placeholder className="h-full min-h-72" />
+      </div>
+    </div>
   );
 }

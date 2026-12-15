@@ -10,6 +10,10 @@ import { twoFactor } from "./tables/two-factor";
 import { user } from "./tables/user";
 import { verification } from "./tables/verification";
 
+/**
+ * How the Better Auth tables link together, for Drizzle's relational queries
+ * (`db.query.user.findFirst({ with: { sessions: true } })`).
+ */
 export const authRelations = defineRelationsPart(
   {
     user,

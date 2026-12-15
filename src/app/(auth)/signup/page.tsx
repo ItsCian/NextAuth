@@ -4,15 +4,23 @@ import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
 import { SignupForm } from "@/features/auth/components/forms/signup-form";
+import { useRedirectTarget } from "@/features/auth/hooks/use-redirect-target";
 import { authClient } from "@/lib/auth/client";
+import { withRedirect } from "@/lib/auth/redirect";
 
+/**
+ * Create an account, then confirm the email with a code. Afterwards the user
+ * goes to `redirectTo` (e.g. an invitation) or the dashboard.
+ */
 export default function SignupPage() {
   const router = useRouter();
+  const redirectTo = useRedirectTarget();
   // The verify and resend steps need the email used to register.
   const emailRef = useRef("");
 
   return (
     <SignupForm
+      loginHref={withRedirect("/login", redirectTo)}
       onRegister={async ({ firstName, lastName, email, password }) => {
         const { error } = await authClient.signUp.email({
           name: `${firstName} ${lastName}`,
@@ -30,7 +38,7 @@ export default function SignupPage() {
         });
         if (error)
           throw new Error(error.message ?? "Invalid verification code.");
-        router.push("/dashboard");
+        router.push(redirectTo);
       }}
       onResend={async () => {
         const { error } = await authClient.emailOtp.sendVerificationOtp({
@@ -43,8 +51,8 @@ export default function SignupPage() {
       onSocialLogin={async (provider) => {
         await authClient.signIn.social({
           provider,
-          callbackURL: "/dashboard",
-          errorCallbackURL: "/signup",
+          callbackURL: redirectTo,
+          errorCallbackURL: withRedirect("/signup", redirectTo),
         });
       }}
     />

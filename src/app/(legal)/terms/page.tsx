@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Terms of Service" };
 
+/** Terms of service placeholder. Replace with your own before going live. */
 export default function TermsPage() {
   return (
     <>

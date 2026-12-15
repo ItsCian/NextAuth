@@ -2,6 +2,10 @@ import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 import { user } from "./user";
 
+/**
+ * A signed-in session. `activeOrganizationId` is the workspace the user is
+ * in, and `impersonatedBy` is set when an admin impersonates the user.
+ */
 export const session = pgTable(
   "session",
   {

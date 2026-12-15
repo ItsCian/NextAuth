@@ -9,10 +9,22 @@ import {
 } from "react";
 
 interface StepSliderProps {
+  /** Index of the panel to show. */
   step: number;
+  /** Every step, in order. `id` is the React key. */
   panels: { id: string; content: ReactNode }[];
 }
 
+/**
+ * Shows one step of a multi-step form and slides sideways between steps.
+ *
+ * - The height follows the current panel, so short steps leave no gap.
+ * - Hidden panels are `inert`, so they can't be tabbed into.
+ * - On a step change, focus moves to the new panel's first input.
+ * - Reduced-motion users get no slide.
+ *
+ * Every panel stays mounted, so a step keeps its state when you go back.
+ */
 export function StepSlider({ step, panels }: StepSliderProps) {
   const [height, setHeight] = useState<number>();
   const refs = useRef<(HTMLDivElement | null)[]>([]);

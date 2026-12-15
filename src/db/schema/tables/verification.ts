@@ -1,5 +1,9 @@
 import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
+/**
+ * Short-lived codes and tokens: email verification, password reset and
+ * similar. `identifier` names what the value is for.
+ */
 export const verification = pgTable(
   "verification",
   {

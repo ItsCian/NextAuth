@@ -3,6 +3,7 @@ import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { organization } from "./organization";
 import { user } from "./user";
 
+/** A user's membership in an organization, with their role. */
 export const member = pgTable(
   "member",
   {

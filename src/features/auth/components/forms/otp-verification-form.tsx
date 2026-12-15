@@ -1,7 +1,14 @@
 "use client";
 
 import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import {
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -22,24 +29,46 @@ import {
 } from "@/features/auth/components/parts/form-parts";
 import { cn } from "@/lib/utils";
 
+/** One name per code box, used as React keys. Its length sets the code length. */
 const SLOTS = ["first", "second", "third", "fourth", "fifth", "sixth"];
 const CODE_LENGTH = SLOTS.length;
+/** Seconds to wait before another code can be sent. */
 const RESEND_DELAY = 30;
 
 interface OtpVerificationFormProps {
   title?: string;
   description?: string;
+  /** Label above the code boxes. */
+  label?: string;
+  /**
+   * Submit as soon as the last digit is typed. Turn off when `children`
+   * holds an option the user should set first.
+   * @default true
+   */
+  autoSubmit?: boolean;
+  /** Extra fields shown between the code and the buttons. */
+  children?: ReactNode;
+  /** Check the full code. Throw an `Error` to show its message. */
   onVerify: (code: string) => Promise<void>;
+  /** Send a new code. Shows a "Resend" button, with a cooldown, when given. */
   onResend?: () => Promise<void>;
+  /** Shows a "Back" button when given. */
   onBack?: () => void;
   /** Focus the input when this becomes true. */
   active?: boolean;
   className?: string;
 }
 
+/**
+ * Six-digit code entry, with resend and back buttons. Shared by email
+ * verification, password reset and two-factor.
+ */
 export function OtpVerificationForm({
   title = "Verify your email",
   description = "Enter the 6-digit code we sent to your email.",
+  label = "Verification code",
+  autoSubmit = true,
+  children,
   onVerify,
   onResend,
   onBack,
@@ -141,7 +170,7 @@ export function OtpVerificationForm({
 
         <Field data-invalid={!!fieldError} className="items-center gap-1.5">
           <FieldLabel htmlFor={id} className="justify-center">
-            Verification code
+            {label}
           </FieldLabel>
           <InputOTP
             ref={inputRef}
@@ -156,7 +185,7 @@ export function OtpVerificationForm({
                 setFieldError(null);
               }
             }}
-            onComplete={verify}
+            onComplete={autoSubmit ? verify : undefined}
             disabled={busy}
             aria-invalid={!!fieldError}
             aria-describedby={fieldError ? `${id}-error` : undefined}
@@ -179,6 +208,8 @@ export function OtpVerificationForm({
             </FieldError>
           )}
         </Field>
+
+        {children}
 
         <Field>
           <Button type="submit" disabled={busy}>

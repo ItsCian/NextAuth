@@ -4,10 +4,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { OtpVerificationForm } from "@/features/auth/components/forms/otp-verification-form";
 import { AuthCard } from "@/features/auth/components/parts/auth-card";
+import { useRedirectTarget } from "@/features/auth/hooks/use-redirect-target";
 import { authClient } from "@/lib/auth/client";
 
+/**
+ * Verifies the email address with the 6-digit code sent after signup, then
+ * continues to the redirect target. The address comes from `?email=`.
+ */
 function VerifyEmail() {
   const router = useRouter();
+  const redirectTo = useRedirectTarget();
   const email = useSearchParams().get("email") ?? "";
 
   return (
@@ -22,7 +28,7 @@ function VerifyEmail() {
             });
             if (error)
               throw new Error(error.message ?? "Invalid verification code.");
-            router.push("/dashboard");
+            router.push(redirectTo);
           }}
           onResend={async () => {
             const { error } = await authClient.emailOtp.sendVerificationOtp({
@@ -39,6 +45,10 @@ function VerifyEmail() {
   );
 }
 
+/**
+ * Email verification page. The form reads the URL, so it renders inside
+ * `<Suspense>`.
+ */
 export default function VerifyEmailPage() {
   return (
     <Suspense>

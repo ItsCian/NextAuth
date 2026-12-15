@@ -2,6 +2,7 @@ import { Check, Circle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+/** Checklist shown under the password field. */
 const rules = [
   { label: "8+ characters", test: (p: string) => p.length >= 8 },
   {
@@ -12,6 +13,7 @@ const rules = [
   { label: "A symbol", test: (p: string) => /[^A-Za-z0-9]/.test(p) },
 ];
 
+/** Weak, medium and strong, with their colors. Indexed by `getLevel`. */
 const levels = [
   { label: "Weak", bar: "bg-red-500", text: "text-red-600 dark:text-red-400" },
   {
@@ -39,6 +41,13 @@ function getLevel(password: string) {
   return passed >= 3 ? 1 : 0;
 }
 
+/**
+ * Strength meter and rule checklist for a new password. It is guidance only:
+ * it doesn't block submitting.
+ *
+ * @param password - The password being typed. Nothing is filled while empty.
+ * @param id - Lets the input point at it with `aria-describedby`.
+ */
 export function PasswordStrength({
   password,
   id,

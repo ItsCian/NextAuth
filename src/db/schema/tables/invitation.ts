@@ -3,6 +3,10 @@ import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { organization } from "./organization";
 import { user } from "./user";
 
+/**
+ * An invitation to join an organization, sent by email. `status` goes from
+ * "pending" to "accepted", "rejected" or "canceled".
+ */
 export const invitation = pgTable(
   "invitation",
   {

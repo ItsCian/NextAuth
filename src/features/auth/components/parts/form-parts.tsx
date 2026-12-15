@@ -2,6 +2,7 @@ import { CircleAlert } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
+/** Centered title and description at the top of an auth form. */
 export function FormHeader({
   title,
   description,
@@ -19,6 +20,10 @@ export function FormHeader({
   );
 }
 
+/**
+ * Error banner for a form. Renders nothing while `message` is empty, so it
+ * can stay in the markup.
+ */
 export function FormAlert({
   title,
   message,

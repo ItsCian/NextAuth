@@ -32,15 +32,21 @@ import {
 import { cn } from "@/lib/utils";
 
 interface SignupFormProps extends Omit<ComponentProps<"div">, "children"> {
+  /** Create the account and send the verification code. Throw to show an error. */
   onRegister: (data: {
     firstName: string;
     lastName: string;
     email: string;
     password: string;
   }) => Promise<void>;
+  /** Check the emailed code, which finishes signing up. */
   onVerify: (code: string) => Promise<void>;
+  /** Send a new code. Shows a "Resend" button when given. */
   onResend?: () => Promise<void>;
+  /** Start a social login. Shows the social buttons when given. */
   onSocialLogin?: (provider: SocialProvider) => void;
+  /** Target of the "Log in" link, to carry a redirect along. */
+  loginHref?: string;
 }
 
 type FieldName =
@@ -51,9 +57,15 @@ type FieldName =
   | "confirmPassword";
 type Errors = Partial<Record<FieldName | "form", string>>;
 
+/** Loose email check, to catch typos. The server does the real check. */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Keys are in on-screen order, so the first error is the first invalid field.
+/**
+ * Checks the signup fields before anything is sent.
+ *
+ * @returns A message per invalid field, in on-screen order so the first key
+ *   is the field to focus. Empty when everything is valid.
+ */
 function validate(values: Record<FieldName, string>) {
   const { firstName, lastName, email, password, confirmPassword } = values;
   const errors: Errors = {};
@@ -76,11 +88,16 @@ function validate(values: Record<FieldName, string>) {
   return errors;
 }
 
+/**
+ * The signup screen: name, email and password, then the emailed code to
+ * verify the address, both inside one card.
+ */
 export function SignupForm({
   onRegister,
   onVerify,
   onResend,
   onSocialLogin,
+  loginHref = "/login",
   ...props
 }: SignupFormProps) {
   const [step, setStep] = useState<"signup" | "otp">("signup");
@@ -350,7 +367,7 @@ export function SignupForm({
                 )}
 
                 <FieldDescription className="text-center">
-                  Already have an account? <a href="/login">Log in</a>
+                  Already have an account? <a href={loginHref}>Log in</a>
                 </FieldDescription>
               </FieldGroup>
             </form>

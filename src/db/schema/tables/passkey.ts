@@ -9,6 +9,10 @@ import {
 
 import { user } from "./user";
 
+/**
+ * A WebAuthn passkey registered by a user. `counter` guards against cloned
+ * credentials.
+ */
 export const passkey = pgTable(
   "passkey",
   {

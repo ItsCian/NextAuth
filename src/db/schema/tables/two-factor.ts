@@ -9,6 +9,9 @@ import {
 
 import { user } from "./user";
 
+/**
+ * A user's authenticator app secret and backup codes, both stored encrypted.
+ */
 export const twoFactor = pgTable(
   "two_factor",
   {

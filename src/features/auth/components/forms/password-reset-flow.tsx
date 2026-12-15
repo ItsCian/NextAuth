@@ -26,6 +26,7 @@ export interface PasswordResetFlowProps {
   onRequestCode: (email: string) => Promise<void>;
   /** Check the code and return a short-lived reset token. */
   onVerifyCode: (email: string, code: string) => Promise<string>;
+  /** Set the new password, using the token from `onVerifyCode`. */
   onResetPassword: (token: string, password: string) => Promise<void>;
   /** The signed-in user's email. When set, the user isn't asked to type it. */
   email?: string;
@@ -38,14 +39,20 @@ export interface PasswordResetFlowProps {
 type FieldName = "email" | "password" | "confirmPassword";
 type Errors = Partial<Record<FieldName | "form", string>>;
 
+/** Index of each step in the slider. */
 const STEPS = { email: 0, code: 1, password: 2, done: 3 };
 
+/** Focuses the field of the first error, so the user lands on it. */
 function focusFirst(form: HTMLFormElement, errors: Errors) {
   form
     .querySelector<HTMLInputElement>(`[name="${Object.keys(errors)[0]}"]`)
     ?.focus();
 }
 
+/**
+ * Password reset in four steps: email, emailed code, new password, done.
+ * Used by the forgot-password page and, with `email` set, from settings.
+ */
 export function PasswordResetFlow({
   onRequestCode,
   onVerifyCode,
